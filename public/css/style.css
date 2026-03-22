@@ -1,0 +1,84 @@
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background:
+        radial-gradient(circle at top left, rgba(47, 111, 79, 0.12), transparent 24%),
+        #f6faf7;
+    color: #1f2f24;
+}
+
+.install-container {
+    max-width: 760px;
+    margin: 48px auto;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 22px 54px rgba(31, 47, 36, 0.12);
+}
+
+.install-header {
+    padding: 36px 28px;
+    color: #fff;
+    background: linear-gradient(135deg, #2f6f4f 0%, #475569 100%);
+}
+
+.install-body {
+    padding: 28px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d8e6dc;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.btn-install,
+.btn {
+    display: inline-block;
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    text-decoration: none;
+    background: linear-gradient(135deg, #2f6f4f 0%, #475569 100%);
+    cursor: pointer;
+}
+
+.message,
+.info-box,
+.error {
+    margin-bottom: 18px;
+    padding: 14px 16px;
+    border-radius: 14px;
+}
+
+.message {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.info-box {
+    background: #eef4f0;
+    color: #24563d;
+}
+
+.error {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.install-actions {
+    margin-top: 16px;
+}

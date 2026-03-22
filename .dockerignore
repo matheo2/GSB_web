@@ -1,0 +1,7 @@
+.git
+.cursor
+agent-transcripts
+server.log
+*.docx
+*.pdf
+phpmyadmin

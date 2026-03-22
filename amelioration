@@ -1,0 +1,33 @@
+passé visiteur medical en client
+resposable commande en commercial
+Société Productrice en logisticien
+
+
+pages commercial
+
+revoir les statistiques
+~les medicaments faire un filtre ou un barre de recherche pour trouver plus facilement les medoc
+~ajouter filtre des commandes passé
+~pagination
+~suprimer premier produit 
+controlé la quantité de stock pendant la commande
+~si commande refuser alors mettre un commentaire pour dire la raison
+ajouter graphique pour les statistiques chart.js
+ajouter un champ adress dans les praticien(logistique)
+~le logisticien doit pouvoir laisser un commantaire sur la commande pour par exemple mettre un lien de suivis
+~ajouter une modification de commande après commande passé
+suprimer la validation de lmivré coté client et laisser le logisticien 
+ajouter un deuxieme
+~changement de mdp par utilisateur lui même
+
+liste amelioration
+
+pourquoi  @param string pour controle by IDE
+et pour que ce soit dans la doc generé auto
+ajouter fermeture de connexion bdd (mettre PDO en null)
+
+differencier table user externe et personne de l'entreprise
+
+filter var et htmlspecialchar pour secu back
+
+ajouter import ou export de par exemple l'export de commande en pdf

@@ -1,0 +1,59 @@
+services:
+  app:
+    build:
+      context: .
+    container_name: gsb-app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_NAME: gsb
+      DB_USER: gsb
+      DB_PASS: gsb
+      APP_BASE_URL: http://localhost:8080/
+      PHPMYADMIN_URL: http://localhost:8081/
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www/html
+    restart: unless-stopped
+
+  db:
+    image: mariadb:11.4
+    container_name: gsb-db
+    environment:
+      MYSQL_DATABASE: gsb
+      MYSQL_USER: gsb
+      MYSQL_PASSWORD: gsb
+      MYSQL_ROOT_PASSWORD: root
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./database/gsb.sql:/docker-entrypoint-initdb.d/01-gsb.sql:ro
+    restart: unless-stopped
+
+  phpmyadmin:
+    image: phpmyadmin:5-apache
+    container_name: gsb-phpmyadmin
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      PMA_USER: root
+      PMA_PASSWORD: root
+      UPLOAD_LIMIT: 64M
+    ports:
+      - "8081:80"
+    restart: unless-stopped
+
+volumes:
+  db_data:
